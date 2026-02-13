@@ -1,0 +1,257 @@
+
+
+Zen View
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRITAM JAGTAP | Web Synthesis Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f59e0b;
+            --bg: #050505;
+        }
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* 3D Magic Geometry */
+        .prism-container {
+            perspective: 1200px;
+            width: 300px;
+            height: 300px;
+        }
+        .prism {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 15s infinite linear;
+        }
+        .prism-face {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.01));
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--primary);
+        }
+        .f-front  { transform: rotateY(0deg) translateZ(150px); }
+        .f-back   { transform: rotateY(180deg) translateZ(150px); }
+        .f-right  { transform: rotateY(90deg) translateZ(150px); }
+        .f-left   { transform: rotateY(-90deg) translateZ(150px); }
+        .f-top    { transform: rotateX(90deg) translateZ(150px); }
+        .f-bottom { transform: rotateX(-90deg) translateZ(150px); }
+        @keyframes spin {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        .gold-glow {
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+            animation: pulse 10s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+            50% { transform: scale(1.2) translate(20px, -40px); opacity: 0.8; }
+        }
+        .luxury-card {
+            background: linear-gradient(145deg, #0a0a0a, #111111);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .luxury-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .btn-main {
+            background: var(--primary);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-main:hover {
+            clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+            transform: scale(1.05);
+            background: #ffffff;
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            position: absolute;
+            animation: scan 4s linear infinite;
+            opacity: 0.3;
+            z-index: 50;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-black text-white antialiased overflow-x-hidden">
+    <div class="scanline"></div>
+    <div class="floating-circle w-[600px] h-[600px] -top-20 -left-20"></div>
+    <div class="floating-circle w-[500px] h-[500px] bottom-0 -right-20" style="animation-delay: -5s;"></div>
+    <!-- HEADER -->
+    <nav class="fixed top-0 w-full z-[100] px-8 py-6 flex justify-between items-center backdrop-blur-md border-b border-white/10">
+        <div class="text-xl font-black tracking-widest italic">
+            PRITAM<span class="text-amber-500">JAGTAP</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="https://www.linkedin.com/in/pritam-jagtap-00010b216?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="hover:text-amber-500 transition-colors">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://wa.me/919372035409?text=I%20wanna%20consult%20about%20web%20designing" class="bg-amber-500 text-black px-6 py-2 font-bold text-xs uppercase tracking-tighter hover:bg-white transition-all">
+                CONSULT NOW
+            </a>
+        </div>
+    </nav>
+    <!-- HERO -->
+    <section class="min-h-screen flex flex-col items-center justify-center pt-20 px-4 text-center">
+        <div class="prism-container mb-12 hidden lg:block opacity-40">
+            <div class="prism">
+                <div class="prism-face f-front">Innovation</div>
+                <div class="prism-face f-back">Authority</div>
+                <div class="prism-face f-right">Visuals</div>
+                <div class="prism-face f-left">Speed</div>
+                <div class="prism-face f-top">20k</div>
+                <div class="prism-face f-bottom">4 Days</div>
+            </div>
+        </div>
+        <div class="z-10">
+            <div class="inline-block border border-amber-500/50 text-amber-500 px-4 py-1 text-[10px] font-black tracking-[0.3em] uppercase mb-6 animate-pulse">
+                New Synthesis Protocol Active
+            </div>
+            <h1 class="text-6xl md:text-[140px] serif italic leading-[0.8] mb-8 gold-glow">
+                Digital <br> <span class="text-white">Supremacy.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-400 text-lg md:text-xl font-light mb-12">
+                Stop using templates. I build <span class="text-white font-bold">architectural web identities</span> that force users to pay attention. High-fidelity motion. Surgical UX. Maximum ROI.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/919372035409?text=I%20wanna%20consult%20about%20web%20designing" class="btn-main text-black font-black px-12 py-6 text-xl tracking-tighter w-full md:w-auto">
+                    START PROJECT — ₹20,000
+                </a>
+                <a href="https://wa.me/919372035409?text=I%20want%20to%20bargain%20for%20my%20website" class="px-12 py-6 border border-white/20 hover:bg-white/5 transition-all font-bold uppercase tracking-widest text-sm w-full md:w-auto">
+                    BARGAIN ON WHATSAPP
+                </a>
+            </div>
+            <p class="mt-8 text-amber-500 font-bold uppercase tracking-[0.2em] text-[10px]">
+                ⚡ PROMISE: 4-DAY DELIVERY | 3 RE-EDIT ROUNDS
+            </p>
+        </div>
+    </section>
+    <!-- EDUCATION SECTION -->
+    <section class="py-32 px-6 container mx-auto">
+        <div class="mb-20">
+            <h2 class="text-4xl md:text-6xl serif italic mb-4">Choose Your <span class="text-amber-500">Weapon.</span></h2>
+            <div class="h-1 w-40 bg-amber-500"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="luxury-card p-10 rounded-br-[60px]">
+                <div class="text-amber-500 font-mono text-sm mb-4">01 / MINIMAL LUXE</div>
+                <h3 class="text-2xl font-black mb-4 uppercase">The Apple Standard</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Clean, bold, and expensive. Uses vast negative space to frame your product as a luxury item. Perfect for high-ticket brands.</p>
+                <div class="text-[10px] font-bold text-white tracking-widest opacity-50">STATUS: AVAILABLE</div>
+            </div>
+            <div class="luxury-card p-10 rounded-br-[60px] border-amber-500/30">
+                <div class="text-amber-500 font-mono text-sm mb-4">02 / KINETIC FLOW</div>
+                <h3 class="text-2xl font-black mb-4 uppercase">Interactive Depth</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">3D elements and scroll-synced animations. It turns a website into a cinematic experience that keeps users scrolling.</p>
+                <div class="text-[10px] font-bold text-white tracking-widest opacity-50">STATUS: MOST POPULAR</div>
+            </div>
+            <div class="luxury-card p-10 rounded-br-[60px]">
+                <div class="text-amber-500 font-mono text-sm mb-4">03 / CONVERSION GRID</div>
+                <h3 class="text-2xl font-black mb-4 uppercase">The Sales Machine</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Designed around consumer psychology. Every pixel is placed to guide the user toward the "Buy" button. Pure profit architecture.</p>
+                <div class="text-[10px] font-bold text-white tracking-widest opacity-50">STATUS: ROI FOCUSED</div>
+            </div>
+        </div>
+    </section>
+    <!-- THE OFFER BOX -->
+    <section class="py-20 px-6">
+        <div class="max-w-5xl mx-auto bg-amber-500 p-1 rounded-[2rem]">
+            <div class="bg-black rounded-[1.8rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1">
+                    <div class="text-amber-500 font-black text-6xl mb-4">4 DAYS.</div>
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase leading-none">NO EXCUSES. <br>JUST RESULTS.</h2>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rotate-45"></span> Complete Web Synthesis
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rotate-45"></span> 3 Precision Re-Edit Rounds
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-300">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rotate-45"></span> Fully Responsive / Mobile-First
+                        </li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="text-amber-500 font-mono text-sm mb-2">FLAT EXECUTION FEE</div>
+                    <div class="text-7xl font-black mb-6">₹20K</div>
+                    <a href="https://wa.me/919372035409?text=I%20wanna%20consult%20about%20web%20designing" class="block bg-white text-black font-black px-10 py-5 uppercase tracking-widest hover:bg-amber-500 transition-all">
+                        CLAIM SLOT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- URGENCY & CTA -->
+    <section class="py-40 text-center px-4 relative">
+        <div class="absolute inset-0 flex items-center justify-center -z-10 opacity-5">
+            <span class="text-[20vw] font-black uppercase">URGENT</span>
+        </div>
+        
+        <h2 class="text-5xl md:text-8xl serif italic mb-10">Don't settle for <span class="text-amber-500 underline">average.</span></h2>
+        <p class="max-w-xl mx-auto text-slate-500 mb-12 uppercase tracking-[0.3em] font-bold text-xs">
+            I am only accepting 2 new projects this month to maintain 4-day delivery quality.
+        </p>
+        <div class="flex flex-col items-center gap-8">
+            <div class="flex flex-col gap-2">
+                <a href="https://wa.me/919372035409?text=I%20wanna%20consult%20about%20web%20designing" class="group relative px-20 py-10 border-4 border-amber-500 text-white font-black text-2xl tracking-widest hover:bg-amber-500 hover:text-black transition-all">
+                    MSG: 93720354-09
+                    <div class="absolute -top-3 -right-3 bg-red-600 text-[10px] px-2 py-1 animate-bounce">ACT FAST</div>
+                </a>
+                <span class="text-[10px] text-slate-500 mt-2 uppercase tracking-widest">I wanna consult about web designing</span>
+            </div>
+            <div class="h-px w-20 bg-white/20"></div>
+            <a href="https://wa.me/919372035409?text=I%20want%20to%20bargain%20for%20my%20website" class="text-amber-500 font-bold hover:text-white transition-colors flex items-center gap-2">
+                <span>WANT A BETTER DEAL?</span>
+                <span class="px-2 py-1 border border-amber-500 text-[10px]">BARGAIN ON WHATSAPP</span>
+            </a>
+        </div>
+    </section>
+    <footer class="py-12 border-t border-white/5 text-center">
+        <div class="flex justify-center gap-6 mb-6">
+            <a href="https://www.linkedin.com/in/pritam-jagtap-00010b216?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="text-slate-500 hover:text-amber-500 transition-colors uppercase text-[10px] font-bold tracking-[0.5em]">LinkedIn Identity</a>
+        </div>
+        <div class="text-[10px] text-slate-700 uppercase tracking-[0.8em]">
+            PRITAM JAGTAP &copy; 2024 / ARCHITECTING THE FUTURE
+        </div>
+    </footer>
+</body>
+</html>
